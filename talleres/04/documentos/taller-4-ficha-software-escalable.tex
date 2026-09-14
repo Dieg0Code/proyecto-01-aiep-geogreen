@@ -1,0 +1,196 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=13mm,bottom=14mm,left=14mm,right=14mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{tikz}
+
+\IfFontExistsTF{Arial}{
+  \setmainfont{Arial}
+  \setsansfont{Arial}
+}{
+  \setmainfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}
+
+\definecolor{AIEPRed}{HTML}{D62027}
+\definecolor{AIEPNavy}{HTML}{082B5C}
+\definecolor{AIEPMuted}{HTML}{5F6B7A}
+\definecolor{AIEPLine}{HTML}{C9D2DE}
+\definecolor{AIEPSoft}{HTML}{F5F2EC}
+\definecolor{AIEPBlueSoft}{HTML}{E9F1F8}
+\definecolor{AIEPCyan}{HTML}{35B7C6}
+\definecolor{AIEPGold}{HTML}{D8A928}
+\definecolor{AIEPGreen}{HTML}{2E8B57}
+\definecolor{AIEPGreenSoft}{HTML}{EAF5EF}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\textcolor{AIEPMuted}{GeoGreen Escolar · Taller 4}}
+\fancyfoot[R]{\footnotesize\textcolor{AIEPMuted}{Ficha de propuesta de software · \thepage/2}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\newtcolorbox{fieldbox}[2][]{
+  colback=white,colframe=AIEPLine,boxrule=0.55pt,arc=1mm,
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=2pt,after skip=2pt,
+  title={\scriptsize\bfseries\MakeUppercase{#2}},coltitle=AIEPNavy,fonttitle=\sffamily,
+  attach title to upper={\par\vspace{0.8mm}},#1
+}
+\newtcolorbox{accentfield}[2][]{
+  colback=AIEPSoft,colframe=AIEPRed,boxrule=0.7pt,arc=1mm,
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=2pt,after skip=2pt,
+  title={\scriptsize\bfseries\MakeUppercase{#2}},coltitle=AIEPRed,fonttitle=\sffamily,
+  attach title to upper={\par\vspace{0.8mm}},#1
+}
+\newtcolorbox{greenfield}[2][]{
+  colback=AIEPGreenSoft,colframe=AIEPGreen,boxrule=0.65pt,arc=1mm,
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,before skip=2pt,after skip=2pt,
+  title={\scriptsize\bfseries\MakeUppercase{#2}},coltitle=AIEPGreen,fonttitle=\sffamily,
+  attach title to upper={\par\vspace{0.8mm}},#1
+}
+\newcommand{\checkline}[1]{$\square$\hspace{1.3mm}#1}
+\newcommand{\pagehead}[2]{%
+  {\small\bfseries\textcolor{AIEPRed}{GEOGREEN ESCOLAR · TALLER 4}}\par
+  \vspace{2mm}
+  {\LARGE\bfseries\color{AIEPNavy}#1\par}
+  {\normalsize\color{AIEPMuted}#2\par}
+  \vspace{2mm}
+}
+
+\begin{document}
+
+% 1 ---------------------------------------------------------------------------
+\pagehead{Del dispositivo al software}{Definir una capa digital útil · Completar en equipo}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\color{AIEPNavy}}p{23mm}Y >{\bfseries\color{AIEPNavy}}p{29mm}p{40mm}@{}}
+Equipo & \rule{58mm}{0.35pt} & Proyecto & \rule{38mm}{0.35pt}\\
+Curso/bloque & \rule{58mm}{0.35pt} & Fecha & \rule{38mm}{0.35pt}\\
+\end{tabularx}
+
+\begin{tcolorbox}[colback=white,colframe=AIEPLine,boxrule=.55pt,arc=1mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,halign=center]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c c c c c c c@{}}
+\parbox[c][9mm][c]{34mm}{\centering\textbf{1 · PROBLEMA}\\[-1mm]{\scriptsize qué ocurre}}
+& $\rightarrow$ &
+\parbox[c][9mm][c]{34mm}{\centering\textbf{2 · MATERIAL}\\[-1mm]{\scriptsize qué residuo}}
+& $\rightarrow$ &
+\parbox[c][9mm][c]{34mm}{\centering\textbf{3 · DISPOSITIVO}\\[-1mm]{\scriptsize qué observa}}
+& $\rightarrow$ &
+\parbox[c][9mm][c]{34mm}{\centering\color{AIEPGreen}\textbf{4 · SOFTWARE}\\[-1mm]{\scriptsize cómo escala}}
+\end{tabular*}
+\end{tcolorbox}
+
+\begin{fieldbox}[height=35mm]{Punto de partida}
+\textbf{Problema y material o residuo que aborda el equipo:} \rule{82mm}{0.35pt}\par\vspace{4mm}
+\textbf{Dispositivo propuesto en el Taller 3:} \rule{105mm}{0.35pt}\par\vspace{4mm}
+\textbf{Dato que produce, detecta o registra:} \rule{105mm}{0.35pt}
+\end{fieldbox}
+
+\begin{accentfield}{Nuestra capa de software en una frase}
+Recibe \rule{42mm}{0.35pt}, se lo muestra o comunica a \rule{45mm}{0.35pt}
+para que pueda \rule{57mm}{0.35pt}.
+\vspace{4mm}
+\end{accentfield}
+
+\begin{tabularx}{\textwidth}{@{}Y Y@{}}
+\begin{fieldbox}[height=31mm]{Usuario principal}
+¿Quién necesita esa información? Elijan una persona o rol concreto.
+\vspace{4mm}\hrule
+\end{fieldbox}
+&
+\begin{fieldbox}[height=31mm]{Decisión o acción}
+¿Qué podrá decidir o hacer gracias al software?
+\vspace{4mm}\hrule
+\end{fieldbox}
+\end{tabularx}
+
+\begin{fieldbox}[height=29mm]{Una función primero}
+\textbf{La única función que debe funcionar en la primera versión es:}\par\vspace{6mm}\hrule
+\end{fieldbox}
+
+\begin{fieldbox}[height=57mm]{Boceto rápido de la pantalla, mensaje o interacción principal}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[rounded corners=2mm,line width=.7pt,color=AIEPNavy] (0,0) rectangle (17.3,3.9);
+  \fill[AIEPBlueSoft,rounded corners=2mm] (0.02,3.25) rectangle (17.28,3.88);
+  \draw[color=AIEPLine,line width=.5pt] (0,3.25) -- (17.3,3.25);
+  \fill[AIEPRed] (.42,3.57) circle (.08);
+  \fill[AIEPGold] (.70,3.57) circle (.08);
+  \fill[AIEPGreen] (.98,3.57) circle (.08);
+  \draw[dashed,color=AIEPLine] (.4,.4) rectangle (16.9,2.88);
+  \node[color=AIEPMuted,font=\sffamily\small] at (8.65,1.65) {¿Qué verá la persona y qué podrá hacer?};
+\end{tikzpicture}
+\end{fieldbox}
+
+\begin{greenfield}{GeoGreen como ejemplo, no como molde}
+Un contenedor mide llenado $\rightarrow$ la app reúne varios puntos $\rightarrow$ una persona prioriza retiros y planifica rutas.
+Su software puede ser un panel, una alerta, un registro, un mapa u otra solución coherente con su problema.
+\end{greenfield}
+
+\newpage
+% 2 ---------------------------------------------------------------------------
+\pagehead{Llegar con algo funcionando}{Construir una versión mínima antes de la primera mentoría}
+
+\begin{tcolorbox}[colback=AIEPNavy,colframe=AIEPNavy,arc=1mm,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm]
+{\large\bfseries\color{white}La meta previa a la mentoría}\par
+{\color{white}Traer una pantalla o interacción que abra, muestre datos de ejemplo y responda de forma visible a una condición o acción. Puede estar incompleta.}
+\end{tcolorbox}
+
+\begin{fieldbox}[height=60mm]{Encargo para desarrollar con apoyo de IA}
+Pueden copiar esta estructura en la herramienta que elijan y completarla con sus decisiones.\par\vspace{3mm}
+\begin{tcolorbox}[colback=AIEPBlueSoft,colframe=AIEPCyan,boxrule=.55pt,arc=1mm]
+Quiero construir \rule{105mm}{0.35pt}\par\vspace{3mm}
+para que \rule{131mm}{0.35pt}\par\vspace{3mm}
+Usará estos datos de ejemplo: \rule{100mm}{0.35pt}\par\vspace{3mm}
+Debe mostrar o hacer: \rule{112mm}{0.35pt}\par\vspace{3mm}
+Considera que: \rule{126mm}{0.35pt}
+\end{tcolorbox}
+\end{fieldbox}
+
+\begin{fieldbox}[height=40mm]{Mínimo que debe existir}
+\checkline{El proyecto abre en un computador o teléfono.}\par
+\checkline{Se ven datos de ejemplo relacionados con el dispositivo.}\par
+\checkline{La función indispensable ya puede demostrarse, aunque sea de forma simple.}\par
+\checkline{El equipo sabe indicar qué parte funciona y qué parte todavía no.}
+\end{fieldbox}
+
+\begin{accentfield}{Una prueba concreta}
+Usaremos este dato o acción: \rule{99mm}{0.35pt}\par\vspace{6mm}
+Esperamos que el software: \rule{106mm}{0.35pt}
+\vspace{4mm}
+\end{accentfield}
+
+\begin{tabularx}{\textwidth}{@{}Y Y@{}}
+\begin{fieldbox}[height=43mm]{Evidencia para traer}
+\checkline{carpeta o enlace del proyecto}\par
+\checkline{captura de pantalla o video breve}\par
+\checkline{datos usados para la prueba}\par
+\checkline{esta ficha completada}
+\end{fieldbox}
+&
+\begin{greenfield}[height=43mm]{Foco de la mentoría}
+Lo que más necesitamos desarrollar, corregir o integrar es:\par
+\vspace{7mm}\hrule
+\end{greenfield}
+\end{tabularx}
+
+\begin{tcolorbox}[colback=AIEPSoft,colframe=AIEPGold,boxrule=.65pt,arc=1mm]
+\textbf{Usar IA no reemplaza la prueba.} El equipo debe abrir el proyecto, ejecutar su función principal y explicar qué resultado observa.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=AIEPNavy,colframe=AIEPNavy,arc=1mm,halign=center]
+{\large\bfseries\color{white}La mentoría comienza donde termina esta primera versión.}
+\end{tcolorbox}
+
+\end{document}

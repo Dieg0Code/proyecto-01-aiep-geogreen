@@ -8,6 +8,9 @@ GeoGreen montado en protoboard.
 A diferencia del track ESP32 DevKit (3.3V), la R4 es 5V: el pin Echo del HC-SR04
 se conecta directo a un GPIO **sin divisor de voltaje**.
 
+Los montajes de distancia, humedad y luz preparados para la mentoría están
+ordenados en [`demos-mentoria-2026-09-14/`](demos-mentoria-2026-09-14/).
+
 ## Sketches
 
 - **`geogreen_show/`** — la demo "wow" para presentar. Show cinematográfico de

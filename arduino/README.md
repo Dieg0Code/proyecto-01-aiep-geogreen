@@ -4,6 +4,9 @@ Prototipo del medidor de llenado de contenedores con **Arduino UNO + HC-SR04**,
 semáforo de LEDs (verde/amarillo/rojo) y buzzer de alerta.
 Todo se puede **simular sin placa física ni arduino-cli**.
 
+Para las tres demostraciones de la mentoría —distancia, humedad y luz— consultar
+el índice [`wokwi-demos-mentoria-2026-09-14/`](wokwi-demos-mentoria-2026-09-14/).
+
 ## Qué hace
 
 1. El sensor ultrasónico mide la distancia entre la tapa y el contenido.

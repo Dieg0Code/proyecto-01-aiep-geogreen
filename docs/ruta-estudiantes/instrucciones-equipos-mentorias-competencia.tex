@@ -1,0 +1,293 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=14mm,bottom=15mm,left=15mm,right=15mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{tikz}
+
+\IfFontExistsTF{Arial}{
+  \setmainfont{Arial}
+  \setsansfont{Arial}
+}{
+  \setmainfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}
+
+\definecolor{AIEPRed}{HTML}{D62027}
+\definecolor{AIEPNavy}{HTML}{082B5C}
+\definecolor{AIEPInk}{HTML}{182B3A}
+\definecolor{AIEPMuted}{HTML}{5F6B7A}
+\definecolor{AIEPLine}{HTML}{CBD5E1}
+\definecolor{AIEPSoft}{HTML}{F5F2EC}
+\definecolor{AIEPBlueSoft}{HTML}{E9EEF4}
+\definecolor{AIEPCyan}{HTML}{35B7C6}
+\definecolor{AIEPGold}{HTML}{E0BC5A}
+\definecolor{AIEPGreen}{HTML}{2E8B57}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\textcolor{AIEPMuted}{GeoGreen Escolar · Ruta de los equipos}}
+\fancyfoot[R]{\footnotesize\textcolor{AIEPMuted}{\thepage/\pageref{LastPage}}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{leftmargin=*,topsep=1pt,itemsep=2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newtcolorbox{plainbox}[2][]{
+  colback=white,colframe=AIEPLine,boxrule=0.55pt,arc=1mm,
+  left=3mm,right=3mm,top=2.5mm,bottom=2.5mm,
+  before skip=4pt,after skip=4pt,
+  title={\scriptsize\bfseries\MakeUppercase{#2}},coltitle=AIEPNavy,
+  fonttitle=\sffamily,attach title to upper={\par\vspace{1mm}},#1
+}
+
+\newtcolorbox{navybox}[1][]{
+  colback=AIEPNavy,colframe=AIEPNavy,coltext=white,boxrule=0pt,arc=1mm,
+  left=4mm,right=4mm,top=3mm,bottom=3mm,before skip=5pt,after skip=5pt,#1
+}
+
+\newtcolorbox{accentbox}[2][]{
+  colback=AIEPSoft,colframe=#2,boxrule=0.75pt,arc=1mm,
+  left=3mm,right=3mm,top=2.5mm,bottom=2.5mm,
+  before skip=4pt,after skip=4pt,#1
+}
+
+\newcommand{\checkline}[1]{$\square$\hspace{1.5mm}#1}
+\newcommand{\step}[4]{%
+  \begin{tcolorbox}[colback=white,colframe=#4,boxrule=0.7pt,arc=1mm,
+    left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,height=37mm]
+  {\Large\bfseries\color{#4}#1}\hfill{\scriptsize\bfseries\color{AIEPMuted}#2}\par
+  \vspace{1mm}{\small\color{AIEPInk}#3}
+  \end{tcolorbox}
+}
+
+\newcommand{\pagehead}[2]{%
+  {\scriptsize\bfseries\textcolor{AIEPRed}{GEOGREEN ESCOLAR · RUTA DE LOS EQUIPOS}}\par
+  \vspace{2mm}
+  {\LARGE\bfseries\color{AIEPNavy}#1\par}
+  {\normalsize\color{AIEPMuted}#2\par}
+  \vspace{4mm}
+}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=AIEPNavy,colframe=AIEPNavy,boxrule=0pt,arc=0mm,
+  left=7mm,right=7mm,top=9mm,bottom=9mm]
+{\small\bfseries\color{AIEPCyan}GEOGREEN ESCOLAR · 3°A Y 3°C}\par
+\vspace{4mm}
+{\fontsize{27}{31}\selectfont\bfseries\color{white}De los talleres\par a una propuesta propia}\par
+\vspace{4mm}
+{\large\color{white!82}Qué hacer ahora, cómo aprovechar las mentorías y qué presentar en la competencia final.}\par
+\vspace{6mm}
+{\small\bfseries\color{AIEPGold}CUATRO TALLERES COMPLETADOS AL 2 DE SEPTIEMBRE · AHORA COMIENZA EL TRABAJO DE LOS EQUIPOS}
+\end{tcolorbox}
+
+\vspace{5mm}
+{\Large\bfseries\color{AIEPNavy}La ruta completa}\par
+{\small\color{AIEPMuted}No tienen que resolver todo de una vez. Cada etapa responde una pregunta.}\par
+
+\vspace{3mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[line width=1.4pt,color=AIEPLine] (0.5,0) -- (16.8,0);
+  \foreach \x/\n/\c in {0.7/1/AIEPCyan,3.85/2/AIEPGold,7.0/3/AIEPGreen,10.15/4/AIEPRed,13.3/5/AIEPCyan,16.45/6/AIEPNavy}{
+    \fill[\c] (\x,0) circle (0.33);
+    \node[white,font=\bfseries\small] at (\x,0) {\n};
+  }
+  \node[align=center,font=\scriptsize\bfseries,text=AIEPInk] at (0.7,-0.75) {REVISAR\\TALLERES};
+  \node[align=center,font=\scriptsize\bfseries,text=AIEPInk] at (3.85,-0.75) {ORDENAR\\INSUMOS};
+  \node[align=center,font=\scriptsize\bfseries,text=AIEPInk] at (7.0,-0.75) {ACORDAR\\PROBLEMA};
+  \node[align=center,font=\scriptsize\bfseries,text=AIEPInk] at (10.15,-0.75) {CONSTRUIR\\EN EQUIPO};
+  \node[align=center,font=\scriptsize\bfseries,text=AIEPInk] at (13.3,-0.75) {USAR LAS\\MENTORÍAS};
+  \node[align=center,font=\scriptsize\bfseries,text=AIEPInk] at (16.45,-0.75) {PRESENTAR Y\\DEFENDER};
+\end{tikzpicture}
+
+\vspace{7mm}
+\begin{navybox}
+\textbf{Empiecen por aquí}\par
+\vspace{1mm}
+1. Formen o confirmen su equipo y recuperen el trabajo que ya entregaron en los primeros talleres.\par
+2. Revisen los cuatro PPT en orden y contrasten lo aprendido con sus entregas anteriores.\par
+3. Completen por equipo la \textbf{Ficha de propuesta tecnológica del Taller 3} y la \textbf{Ficha de software escalable del Taller 4}.\par
+4. Antes de la primera mentoría, construyan la versión mínima indicada en la ficha y lleven sus archivos, evidencia y una dificultad concreta.
+\end{navybox}
+
+\begin{tabularx}{\textwidth}{@{}Y@{\hspace{4mm}}Y@{}}
+\begin{accentbox}[height=40mm,colframe=AIEPGreen,colback=green!5]{AIEPGreen}
+\textbf{No necesitan llegar con un producto final, pero sí con algo funcionando.}\par
+La primera versión puede ser pequeña: una pantalla o interacción que abra, muestre datos de ejemplo y permita demostrar una función.
+\end{accentbox}
+&
+\begin{accentbox}[height=40mm,colframe=AIEPRed,colback=red!4]{AIEPRed}
+\textbf{GeoGreen es una referencia, no una plantilla.}\par
+El desafío es construir una respuesta propia para una necesidad que el equipo pueda reconocer y defender.
+\end{accentbox}
+\end{tabularx}
+
+\newpage
+\pagehead{Qué ya existe y qué falta completar}{No repitan el trabajo: recuperen los productos anteriores y completen solamente las dos fichas pendientes.}
+
+\begin{tabularx}{\textwidth}{@{}p{22mm}p{57mm}Y@{}}
+\textbf{\color{AIEPNavy}Taller} & \textbf{\color{AIEPNavy}Producto del equipo} & \textbf{\color{AIEPNavy}Qué hacer ahora} \\
+\hline
+\textbf{1 · Problema} & Mapa o descripción del problema ambiental trabajado con el profesor Francisco. & Recuperarlo y distinguir observaciones de suposiciones. \\
+\textbf{2 · Material} & Investigación del residuo o material y su relación con el problema. & Corregir imprecisiones y conservar solamente lo que ayude al caso local. \\
+\textbf{3 · Arduino} & \textbf{Ficha de propuesta tecnológica inicial} disponible para el equipo. & Completar problema, variable, sensor, regla, evidencia y próximo hito. \\
+\textbf{4 · Software} & \textbf{Ficha de software escalable} incluida con estos materiales. & Convertir el dato del dispositivo en información útil para una persona y construir una primera versión. \\
+\end{tabularx}
+
+\vspace{5mm}
+{\large\bfseries\color{AIEPNavy}Cómo responder sin complicarse}\par
+
+\begin{tabularx}{\textwidth}{@{}Y@{\hspace{4mm}}Y@{}}
+\begin{plainbox}[height=45mm]{Sí hagan esto}
+\begin{itemize}
+  \item Conversen antes de escribir.
+  \item Usen ejemplos concretos del entorno.
+  \item Escriban frases breves y legibles.
+  \item Digan qué saben y qué todavía es una suposición.
+\end{itemize}
+\end{plainbox}
+&
+\begin{plainbox}[height=45mm]{Eviten esto}
+\begin{itemize}
+  \item Copiar párrafos completos del PPT.
+  \item Elegir temas enormes como “la contaminación”.
+  \item Nombrar tecnología sin explicar para qué sirve.
+  \item Afirmar que algo funciona sin mostrar evidencia.
+\end{itemize}
+\end{plainbox}
+\end{tabularx}
+
+\begin{navybox}
+\textbf{El equipo debe llegar a la primera mentoría con:}\par
+\checkline{trabajo de los talleres 1 y 2}\quad
+\checkline{ficha tecnológica del Taller 3}\quad
+\checkline{ficha de software del Taller 4}\par
+\checkline{una primera versión que abra y muestre datos}\quad
+\checkline{una pregunta o dificultad concreta}
+\end{navybox}
+
+{\large\bfseries\color{AIEPNavy}La propuesta pertenece al equipo}\par
+Cada equipo desarrolla una sola propuesta. Pueden distribuir seis responsabilidades y rotarlas cuando sea necesario:
+
+\begin{tabularx}{\textwidth}{@{}Y Y Y@{}}
+\textbf{Coordinación} & \textbf{Investigación} & \textbf{Diseño} \\
+ordena tareas y acuerdos & comprende problema y contexto & representa la solución \\
+\textbf{Tecnología} & \textbf{Pruebas y evidencia} & \textbf{Comunicación} \\
+conecta datos y herramientas & comprueba y registra & prepara el relato del equipo \\
+\end{tabularx}
+
+\begin{accentbox}[colframe=AIEPCyan,colback=AIEPBlueSoft]{AIEPCyan}
+Todos deben comprender la idea general, aunque cada integrante asuma una responsabilidad principal.
+\end{accentbox}
+
+\begin{accentbox}[colframe=AIEPGold,colback=AIEPSoft]{AIEPGold}
+\textbf{Si su trabajo anterior está disponible, úselo como punto de partida.} Si el equipo no encuentra una entrega previa, puede reconstruir una síntesis breve: problema, lugar, personas relacionadas, residuo o material y dudas pendientes. La meta es continuar, no repetir por repetir.
+\end{accentbox}
+
+\newpage
+\pagehead{Las mentorías no construyen el proyecto por ustedes}{Sirven para revisar avances reales, orientar decisiones y destrabar una dificultad concreta.}
+
+\begin{tabularx}{\textwidth}{@{}Y@{\hspace{4mm}}Y@{}}
+\step{01}{MENTORÍA 1}{Revisar el problema, el contexto y la primera versión construida. Salida: foco validado y próximo paso.}{AIEPCyan}
+&
+\step{02}{MENTORÍA 2}{Acordar la solución mínima, los recursos, los materiales y las funciones del equipo.}{AIEPGold}
+\\[-1mm]
+\step{03}{MENTORÍA 3}{Mostrar evidencia: maqueta, simulación, diagrama, interfaz, prototipo o registro de una prueba.}{AIEPGreen}
+&
+\step{04}{MENTORÍA 4}{Ordenar el pitch, preparar el soporte visual, repartir intervenciones y ensayar con tiempo.}{AIEPRed}
+\end{tabularx}
+
+\vspace{4mm}
+{\large\bfseries\color{AIEPNavy}Calendario por curso}\par
+\begin{tabularx}{\textwidth}{@{}p{23mm}Y Y Y Y@{}}
+\textbf{\color{AIEPNavy}Curso} & \textbf{\color{AIEPNavy}M1} & \textbf{\color{AIEPNavy}M2} & \textbf{\color{AIEPNavy}M3} & \textbf{\color{AIEPNavy}M4} \\
+\hline
+\textbf{3°A} & lun. 7 sep. & lun. 14 sep. & lun. 21 sep. & lun. 28 sep. \\
+\textbf{3°C} & mié. 9 sep. & mié. 23 sep. & mié. 30 sep. & mié. 7 oct. \\
+\end{tabularx}
+
+\begin{accentbox}[colframe=AIEPGold,colback=AIEPSoft]{AIEPGold}
+\textbf{El trabajo principal ocurre entre sesiones.}\par
+Cada mentoría comienza con lo que el equipo ya intentó. No lleguen solamente con “no sabemos”: lleven el proyecto, una prueba, un error, una captura, una medición o una decisión que necesiten contrastar.
+\end{accentbox}
+
+{\large\bfseries\color{AIEPNavy}Qué llevar a cualquier mentoría}\par
+\begin{tabularx}{\textwidth}{@{}Y Y@{}}
+\checkline{fichas y acuerdos anteriores} & \checkline{evidencia disponible} \\
+\checkline{avance desde la última sesión} & \checkline{una dificultad concreta} \\
+\checkline{materiales o archivos del proyecto} & \checkline{próximo paso propuesto} \\
+\end{tabularx}
+
+\begin{navybox}
+\textbf{Regla práctica}\par
+Una idea avanza cuando el equipo puede explicar qué intentó, qué ocurrió y qué hará después. Un error registrado también es evidencia.
+\end{navybox}
+
+\newpage
+\pagehead{La competencia final}{Después de las cuatro mentorías, cada equipo presenta y defiende una propuesta propia ante un jurado.}
+
+\begin{tabularx}{\textwidth}{@{}Y@{\hspace{4mm}}Y@{}}
+\begin{accentbox}[height=43mm,colframe=AIEPRed,colback=red!4]{AIEPRed}
+\textbf{4 minutos · Pitch y demostración}\par
+Problema, contexto, solución, funcionamiento, evidencia y aporte. Un video o demostración ocupa parte de estos cuatro minutos.
+\end{accentbox}
+&
+\begin{accentbox}[height=43mm,colframe=AIEPCyan,colback=AIEPBlueSoft]{AIEPCyan}
+\textbf{2 minutos · Preguntas del jurado}\par
+El equipo aclara decisiones, límites, pruebas, errores y aprendizajes. Responder con honestidad vale más que improvisar.
+\end{accentbox}
+\end{tabularx}
+
+{\large\bfseries\color{AIEPNavy}Qué pueden presentar}\par
+No es obligatorio llegar con un producto industrial terminado. Sirven uno o varios de estos soportes:
+
+\begin{plainbox}{Evidencia posible}
+\checkline{prototipo físico}\quad
+\checkline{simulación}\quad
+\checkline{interfaz}\quad
+\checkline{maqueta}\quad
+\checkline{diagrama}\quad
+\checkline{video}\quad
+\checkline{fotografías}\quad
+\checkline{datos o registros de prueba}
+\end{plainbox}
+
+{\large\bfseries\color{AIEPNavy}En qué se fijará el jurado}\par
+\begin{tabularx}{\textwidth}{@{}p{62mm}p{20mm}Y@{}}
+\textbf{\color{AIEPNavy}Criterio} & \textbf{\color{AIEPNavy}Peso} & \textbf{\color{AIEPNavy}Pregunta clave} \\
+\hline
+Evidencia, pruebas, aprendizaje e iteración & \textbf{25\%} & ¿Qué comprobaron y qué cambió gracias a esa prueba? \\
+Coherencia entre problema, solución y personas & \textbf{20\%} & ¿La propuesta responde realmente a la necesidad? \\
+Problema y pertinencia ambiental o comunitaria & \textbf{15\%} & ¿El problema es concreto, relevante y está situado? \\
+Uso pertinente de tecnología y datos & \textbf{15\%} & ¿Cada recurso cumple una función comprensible? \\
+Trabajo del equipo y comunicación & \textbf{15\%} & ¿Se coordinan y pueden defender la propuesta? \\
+Viabilidad, seguridad y recursos & \textbf{10\%} & ¿Reconocen alcance, límites y riesgos? \\
+\end{tabularx}
+
+\begin{navybox}
+\textbf{La inteligencia artificial está permitida como apoyo.}\par
+El equipo debe comprender, verificar y poder defender cualquier decisión, texto, código, diseño o análisis incorporado con ayuda de IA.
+\end{navybox}
+
+\begin{accentbox}[colframe=AIEPGreen,colback=green!5]{AIEPGreen}
+\textbf{Fecha de la competencia}\par
+La instancia final será posterior a la última mentoría de 3°C, programada para el 7 de octubre. La organización comunicará la fecha y el horario definitivos.
+\end{accentbox}
+
+\begin{tcolorbox}[colback=red!4,colframe=AIEPRed,boxrule=0.7pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm]
+{\small\bfseries\color{AIEPRed}LA META NO ES MOSTRAR ALGO PERFECTO. ES MOSTRAR UN PROCESO QUE EL EQUIPO PUEDA EXPLICAR CON EVIDENCIA.}
+\end{tcolorbox}
+
+\end{document}

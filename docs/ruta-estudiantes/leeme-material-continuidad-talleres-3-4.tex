@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=14mm,bottom=14mm,left=16mm,right=16mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\IfFontExistsTF{Arial}{
+  \setmainfont{Arial}
+  \setsansfont{Arial}
+}{
+  \setmainfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}
+
+\definecolor{AIEPRed}{HTML}{D62027}
+\definecolor{AIEPNavy}{HTML}{082B5C}
+\definecolor{AIEPInk}{HTML}{182B3A}
+\definecolor{AIEPMuted}{HTML}{5F6B7A}
+\definecolor{AIEPLine}{HTML}{C9D2DE}
+\definecolor{AIEPSoft}{HTML}{F5F2EC}
+\definecolor{AIEPBlueSoft}{HTML}{E9F1F8}
+\definecolor{AIEPCyan}{HTML}{35B7C6}
+\definecolor{AIEPGold}{HTML}{D8A928}
+\definecolor{AIEPGreen}{HTML}{2E8B57}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\textcolor{AIEPMuted}{GeoGreen Escolar · Talleres 3 y 4}}
+\fancyfoot[R]{\footnotesize\textcolor{AIEPMuted}{Material de continuidad}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\folderbox}[5]{%
+\begin{tcolorbox}[
+  colback=white,colframe=AIEPLine,boxrule=.5pt,arc=1.2mm,
+  borderline west={1.8mm}{0pt}{#1},
+  left=3mm,right=3mm,top=2.4mm,bottom=2.4mm,
+  before skip=3pt,after skip=3pt,height=31mm]
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{13mm}>{\raggedright\arraybackslash}p{58mm}Y@{}}
+{\LARGE\bfseries\color{#1}#2} &
+{\bfseries\color{AIEPNavy}#3}\par
+{\small\color{AIEPMuted}#4} &
+{\scriptsize\bfseries\color{#1}PARA QUÉ SIRVE}\par
+{\small\color{AIEPInk}#5}
+\end{tabularx}
+\end{tcolorbox}%
+}
+
+\begin{document}
+
+{\small\bfseries\textcolor{AIEPRed}{GEOGREEN ESCOLAR · TALLERES 3 Y 4}}\par
+\vspace{3mm}
+{\Huge\bfseries\color{AIEPNavy}Material de continuidad\par}
+{\large\color{AIEPMuted}Qué contiene cada carpeta y cómo puede ayudar al equipo\par}
+\vspace{3mm}
+{\color{AIEPRed}\rule{22mm}{0.9pt}}\par
+
+\begin{tcolorbox}[colback=AIEPSoft,colframe=AIEPLine,boxrule=.5pt,arc=1.2mm,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm]
+\raggedright
+Este paquete permite recuperar lo aprendido, ordenar la propuesta tecnológica y avanzar antes de las mentorías. No es necesario usar todos los recursos: cada equipo debe elegir los que respondan a su problema y a la etapa en que se encuentra.
+\end{tcolorbox}
+
+\folderbox{AIEPRed}{00}{Instrucciones para equipos}{Mentorías y competencia final.}{Lean este documento primero. Explica qué debe preparar el equipo, cómo aprovechar las mentorías y qué tipo de evidencia puede presentar.}
+
+\folderbox{AIEPCyan}{01}{Presentaciones}{PowerPoint de los Talleres 3 y 4.}{Permiten revisar los conceptos, ejemplos y demostraciones vistos en clase. Sirven como apoyo para recordar; no es necesario leerlas completas de una vez.}
+
+\folderbox{AIEPGold}{02}{Fichas por equipo}{Propuesta tecnológica y software escalable.}{Ayudan a conectar el problema ambiental con el dispositivo, el dato y la capa de software. Deben completarse en equipo y acompañar el trabajo de las mentorías.}
+
+\folderbox{AIEPGreen}{03}{Recursos para desarrollar}{Kits, inventario visual y banco de ideas semilla.}{Los manuales ayudan a reconocer sensores y componentes. El banco de ideas sirve para desbloquear a quienes todavía no saben qué construir: pueden adaptar una idea, combinar varias o usarlas solo como inspiración.}
+
+\folderbox{AIEPNavy}{04}{Infografías}{Resúmenes generales y material de los talleres.}{Ofrecen una revisión visual rápida, especialmente útil desde el teléfono. La infografía del Taller 4 muestra el recorrido dispositivo → dato → software → decisión y el avance esperado antes de la mentoría.}
+
+\vspace{2mm}
+\begin{tcolorbox}[colback=AIEPNavy,colframe=AIEPNavy,arc=1.2mm,left=4mm,right=4mm,top=3mm,bottom=3mm]
+{\small\bfseries\color{white}RUTA SUGERIDA}\par
+\vspace{1mm}
+{\color{white}Recuperar el problema y el material \quad$\rightarrow$\quad completar las fichas \quad$\rightarrow$\quad construir una primera versión \quad$\rightarrow$\quad llevar evidencia y una dificultad concreta.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=AIEPBlueSoft,colframe=AIEPCyan,boxrule=.6pt,arc=1.2mm,halign=center]
+{\large\bfseries\color{AIEPNavy}Antes de la mentoría: una versión pequeña, abierta y demostrable.}
+\end{tcolorbox}
+
+\end{document}

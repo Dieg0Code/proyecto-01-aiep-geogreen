@@ -26,7 +26,9 @@ const W = 13.333;
 const H = 7.5;
 const rootDir = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(__dirname, "../../../..");
-const outputPptx = path.join(rootDir, "Mentoria-02-Solucion-y-recursos.pptx");
+const outputPptx = process.env.GEOGREEN_PPTX_OUTPUT
+  ? path.resolve(process.env.GEOGREEN_PPTX_OUTPUT)
+  : path.join(rootDir, "Mentoria-02-Solucion-y-recursos.pptx");
 
 const C = {
   navy: "082B5C",
@@ -385,24 +387,37 @@ function redesignSlide09(slide) {
     color: C.slate, margin: 0,
   });
 
+  // La pregunta clave funciona como bisagra entre la intención y el dato.
+  // Un círculo deja una zona de lectura limpia; el chevrón anterior recortaba
+  // visualmente el texto y lo hacía desaparecer sobre su punta y su muesca.
+  slide.addShape(SH.ellipse, {
+    x: 4.36, y: 2.58, w: 1.78, h: 1.78,
+    fill: { color: C.navy },
+    line: { color: C.white, transparency: 72, pt: 1.2 },
+    shadow: { type: "outer", color: "000000", opacity: 0.16, blur: 1.3, angle: 45, distance: 1 },
+  });
   slide.addShape(SH.chevron, {
-    x: 4.22, y: 2.0, w: 2.05, h: 2.95,
-    fill: { color: C.navy }, line: { color: C.navy },
+    x: 3.91, y: 3.22, w: 0.62, h: 0.5,
+    fill: { color: C.red }, line: { color: C.red },
+  });
+  slide.addShape(SH.chevron, {
+    x: 5.97, y: 3.22, w: 0.62, h: 0.5,
+    fill: { color: C.cyan }, line: { color: C.cyan },
   });
   slide.addText("PREGUNTA\nCLAVE", {
-    x: 4.51, y: 2.5, w: 1.22, h: 0.46,
-    fontFace: TYPOGRAPHY.body, fontSize: 9.4, bold: true,
-    charSpacing: 0.8, color: C.cyan, align: "center", margin: 0,
+    x: 4.65, y: 2.91, w: 1.2, h: 0.4,
+    fontFace: TYPOGRAPHY.body, fontSize: 8.2, bold: true,
+    charSpacing: 0.7, color: C.cyan, align: "center", margin: 0,
   });
   slide.addText("¿QUÉ\nCAMBIA?", {
-    x: 4.4, y: 3.17, w: 1.42, h: 0.72,
-    fontFace: TYPOGRAPHY.display, fontSize: 19.5, bold: true,
-    color: C.white, align: "center", margin: 0,
+    x: 4.59, y: 3.4, w: 1.32, h: 0.58,
+    fontFace: TYPOGRAPHY.display, fontSize: 15.5, bold: true,
+    color: C.white, align: "center", valign: "mid", margin: 0,
   });
   slide.addText("cuando el problema\nmejora o empeora", {
-    x: 4.36, y: 4.16, w: 1.46, h: 0.4,
-    fontFace: TYPOGRAPHY.body, fontSize: 9.5,
-    color: C.paleInk, align: "center", margin: 0,
+    x: 4.26, y: 4.53, w: 1.98, h: 0.4,
+    fontFace: TYPOGRAPHY.body, fontSize: 9.2,
+    color: C.slate, align: "center", margin: 0,
   });
 
   slide.addShape(SH.roundRect, {
@@ -2532,81 +2547,40 @@ function redesignSlide21(slide) {
       margin: 0,
     });
   });
-  slide.addText("PROBLEMA", {
-    x: 1.02,
-    y: 5.46,
-    w: 1.52,
-    h: 0.26,
-    fontFace: TYPOGRAPHY.display,
-    fontSize: 13.5,
-    bold: true,
-    color: C.white,
-    align: "center",
-    margin: 0,
-  });
-  slide.addShape(SH.chevron, {
-    x: 2.45,
-    y: 5.34,
-    w: 2.0,
-    h: 0.55,
-    fill: { color: C.red },
-    line: { color: C.red },
-  });
-  slide.addText("VARIABLE", {
-    x: 4.52,
-    y: 5.46,
-    w: 1.52,
-    h: 0.26,
-    fontFace: TYPOGRAPHY.display,
-    fontSize: 13.5,
-    bold: true,
-    color: C.white,
-    align: "center",
-    margin: 0,
-  });
-  slide.addShape(SH.chevron, {
-    x: 5.96,
-    y: 5.34,
-    w: 2.0,
-    h: 0.55,
-    fill: { color: C.cyan },
-    line: { color: C.cyan },
-  });
-  slide.addText("SENSOR", {
-    x: 8.03,
-    y: 5.46,
-    w: 1.52,
-    h: 0.26,
-    fontFace: TYPOGRAPHY.display,
-    fontSize: 13.5,
-    bold: true,
-    color: C.white,
-    align: "center",
-    margin: 0,
-  });
-  slide.addShape(SH.chevron, {
-    x: 9.47,
-    y: 5.34,
-    w: 2.0,
-    h: 0.55,
-    fill: { color: C.gold },
-    line: { color: C.gold },
-  });
-  slide.addText("UMBRAL", {
-    x: 11.38,
-    y: 5.46,
-    w: 1.18,
-    h: 0.26,
-    fontFace: TYPOGRAPHY.display,
-    fontSize: 13.5,
-    bold: true,
-    color: C.white,
-    align: "center",
-    margin: 0,
+  // Ruta compacta del bloque. Cada palabra vive dentro de su propia flecha
+  // para mantener la secuencia legible incluso desde el fondo de la sala.
+  const learningPath = [
+    { x: 0.92, label: "PROBLEMA", color: C.red, textColor: C.white },
+    { x: 3.63, label: "VARIABLE", color: C.cyan, textColor: C.navyDeep },
+    { x: 6.34, label: "SENSOR", color: C.blue, textColor: C.white },
+    { x: 9.05, label: "UMBRAL", color: C.gold, textColor: C.navyDeep },
+  ];
+  learningPath.forEach((step, index) => {
+    slide.addShape(SH.rightArrow, {
+      x: step.x,
+      y: 5.78,
+      w: 3.0,
+      h: 0.62,
+      fill: { color: step.color },
+      line: { color: C.navyDeep, transparency: 52, pt: 0.8 },
+    });
+    slide.addText(`${String(index + 1).padStart(2, "0")}  ${step.label}`, {
+      x: step.x + 0.2,
+      y: 5.97,
+      w: 2.28,
+      h: 0.22,
+      fontFace: TYPOGRAPHY.display,
+      fontSize: 13.2,
+      bold: true,
+      charSpacing: 0.35,
+      color: step.textColor,
+      align: "center",
+      margin: 0,
+    });
   });
   slide.addText("Primero entendemos qué cambia. Después elegimos con qué medirlo.", {
     x: 1.3,
-    y: 6.29,
+    y: 6.57,
     w: 10.72,
     h: 0.34,
     fontFace: TYPOGRAPHY.display,
