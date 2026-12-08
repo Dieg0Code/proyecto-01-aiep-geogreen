@@ -1,5 +1,7 @@
 # Prompt · Guía rápida para el jurado
 
+> Material histórico. Para evaluar el 9 de diciembre, use las [bases y la pauta vigentes](../README.md).
+
 ## Especificación visual
 
 - **Formato:** infografía institucional vertical larga para WhatsApp.

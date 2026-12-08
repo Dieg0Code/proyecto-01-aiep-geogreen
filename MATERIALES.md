@@ -49,14 +49,11 @@ El Taller 3 incluye:
 
 ## Concurso final
 
-- `concurso/README.md`: lineamientos de participación, presentación, jurado,
-  evaluación, desempate, seguridad y reconocimientos.
-- `concurso/documentos/lineamientos-concurso-final-geogreen.pdf`: versión
-  institucional lista para distribución.
-- `concurso/documentos/lineamientos-concurso-final-geogreen.tex`: fuente
-  editable del documento.
-- `concurso/infografias/infografia-guia-jurado-concurso-final-geogreen-gptimage.png`:
-  guía visual de funciones, criterios y procedimiento para el jurado.
+- [Bases y pauta del jurado](concurso/README.md): miércoles 9 de diciembre de 2026, 11:00 h.
+- [PDF para imprimir](concurso/documentos/lineamientos-concurso-final-geogreen.pdf): bases en la página 1 y pauta individual en la página 2.
+- [Fuente editable](concurso/documentos/lineamientos-concurso-final-geogreen.tex).
+- La infografía anterior es material histórico; para evaluar use la pauta vigente.
+
 
 ## Dispositivo y software
 
